@@ -1,0 +1,222 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      TargetFramework の根拠（詳細は BUILD_NOTES.md）:
+      BepInEx公式ドキュメント (docs.bepinex.dev) の判定ルール = 「ゲームのManagedフォルダに
+      netstandard.dllがあればnetstandard2.0、なければmscorlib.dllが4.0.0.0以上ならnet46、
+      それ以外はnet35」。実機確認: Valheim の Managed フォルダに netstandard.dll が実在する
+      （PowerShellのReflectionOnlyLoadでバージョン確認済み: Version=2.1.0.0）。
+
+      ただし字面通り netstandard2.0 にすると、dotnet 10 SDKが暗黙で使う
+      NETStandard.Library の netstandard.dll(Version=2.0.0.0 のref assembly)と、
+      UnityEngine.CoreModule.dll が要求する netstandard(Version=2.1.0.0)が食い違い、
+      CS1705 でビルドが落ちた（再現手順・エラー全文は BUILD_NOTES.md）。
+      Valheim の netstandard.dll自体が実際に Version=2.1.0.0 を実装している
+      （Unity 6 環境で netstandard2.1 相当を実装済み）ため、TFMを netstandard2.1 に
+      引き上げるのが正しい選択。SDK同梱の NETStandard.Library.Ref 2.1.0 パックが
+      Version=2.1.0.0 のnetstandard参照を提供し、これで解消した。
+    -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Everheim</AssemblyName>
+    <RootNamespace>Everheim</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <!-- BepInEx 5 プラグインは出力に依存dllをコピーしない（実行時はゲーム側の同名dllと衝突する） -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!--
+      refs\pre1.0_build21981559\ は「1.0直前スナップショット」。
+      プロジェクトを移動しても壊れないよう相対パスで参照する。
+      1.0リリース後の差し替え手順は BUILD_NOTES.md 参照。
+    -->
+    <ValheimRefsDir Condition="'$(ValheimRefsDir)' == ''">..\..\lib\valheim</ValheimRefsDir>
+
+    <!-- BepInEx本体(core)は r2modmanPlus のプロファイル配下。マシン固有パスなので上書き可能にしておく -->
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">..\..\lib\bepinex</BepInExCoreDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 271_RecipeReveal（RecipeReveal.cs）が地域の計算を VNEI のフォークと共有する（ゲームの型を使わないファイル・2026-11-18） -->
+    <Compile Include="..\Shared\ProgressRegions.cs" Link="Shared\ProgressRegions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- BepInEx / HarmonyX 本体（読み取り専用・書き換え禁止の場所を参照するだけ） -->
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- SetCreatorFix.cs が他 mod の後置きの IL を読み直して作り直すのに使う（HarmonyX が同梱しているもの） -->
+    <Reference Include="MonoMod.Utils">
+      <HintPath>$(BepInExCoreDir)\MonoMod.Utils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>$(BepInExCoreDir)\Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Valheim 0.221.x (buildid 21981559, 1.0直前) の参照アセンブリ -->
+    <Reference Include="assembly_valheim">
+      <HintPath>$(ValheimRefsDir)\assembly_valheim.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- PlatformManager / PlatformUserID（1.0.17 の Piece.SetCreator の第2引数・SetCreatorFix.cs） -->
+    <Reference Include="Splatform">
+      <HintPath>$(ValheimRefsDir)\Splatform.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- 試作: キットで組む新しい部屋（KitRooms.cs）が資産の読み込み器 IAssetLoader を包む -->
+    <Reference Include="SoftReferenceableAssets">
+      <HintPath>$(ValheimRefsDir)\SoftReferenceableAssets.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(ValheimRefsDir)\assembly_utils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_guiutils">
+      <HintPath>$(ValheimRefsDir)\assembly_guiutils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- 願望の画面（MeadowsWish.cs）でカーソルが乗ったボタンを拾う EventTrigger と、ボタンの RectTransform の幅 -->
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(ValheimRefsDir)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!--
+      Animator / AnimationClip / RuntimeAnimatorController は CoreModule ではなく
+      AnimationModule に入っている（CS1069「アセンブリ 'UnityEngine.AnimationModule' に
+      転送されました」で落ちる）。BossProbe.cs がクリーチャーのモーション在庫を読むのに使う。
+    -->
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!--
+      AssetBundle.LoadFromFile は CoreModule ではなく AssetBundleModule に入っている
+      （同じく CS1069 で落ちる）。作者が Unity で書き出したモーションを読むのに要る
+      （MotionPack.cs）。🔴 Humanoid のクリップは Editor で作るしか無いので、この経路が本線。
+    -->
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!--
+      AudioClip は AudioModule、音声ファイルの読み込みは UnityWebRequest(Audio)Module に入っている
+      （ModerMusic.cs・99_ModerMusic。3つともゲームの Managed から refs へ写した）。
+    -->
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.UnityWebRequestModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!--
+      Rigidbody は CoreModule ではなく PhysicsModule に入っている（CS1069 の4例目）。
+      踏みつけで浮かせる（58_Launch）のに、当たった本人の Rigidbody へ上向きの速度を与える。
+      バニラの Character::ApplyPushback は方向ベクトルの y を 0 に潰すので、押し出しでは浮かない。
+    -->
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!--
+      UnityEngine.Input（キー入力）は CoreModule ではなく InputLegacyModule に入っている。
+      装備セットのホットキー（EquipmentSets.cs）で使う。
+      これが無いと CS0103「'Input' という名前は存在しません」で落ちる。
+    -->
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!--
+      ParticleSystemForceField は ParticleSystemModule に入っている。
+      ドヴェルグの拠点の霧払い（DvergrAgent.cs の DvergrAmbience）で、ウィスプライトと同じ Demister を作るのに使う。
+    -->
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>$(ValheimRefsDir)\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Everheim が配るデータを dll に埋め込む（DataInstaller.cs が起動時に書き出す）。
+      こうすると配布物が「Everheim.dll 1枚」で済み、r2modman の更新にも乗る。
+      EpicLoot の patches は同期されない仕様なので、この形でないと友人全員へ手配りになる。
+
+      LogicalName を明示しているのは、既定の自動命名だとフォルダ階層が名前に混ざり、
+      DataInstaller 側の接頭辞判定と食い違うため。
+    -->
+    <EmbeddedResource Include="..\..\data\epicloot\*.json">
+      <LogicalName>Everheim.data.epicloot.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+<!-- プレイヤーの自作の動き（PlayerMotion.cs）。bundle と .pmotion を dll に入れて、友人の画面でも同じ動きにする -->
+    <EmbeddedResource Include="PlayerMotions\*.bundle;PlayerMotions\*.pmotion">
+      <LogicalName>Everheim.pmotion.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <!-- 作り直したスキルの専用アイコン（ReplaceSkillIcons.cs）。ファイル名はスキルの Name -->
+    <EmbeddedResource Include="Resources\skill_icons\*.png">
+      <LogicalName>Everheim.skillicon.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <!-- 箱の段3〜6の見た目の素材（CC0・ChestModel.cs）。ModelRoot が空なら dll から BepInEx/config/Everheim/chest_models へ書き出して使う（2026-11-26・task4） -->
+    <EmbeddedResource Include="Resources\chest_models\**\*.gltf;Resources\chest_models\**\*.bin;Resources\chest_models\**\*.jpg;Resources\chest_models\**\*.png">
+      <LogicalName>Everheim.chestmodel.%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <!-- 死んだときの選択画面の文言（DeathLines.cs） -->
+    <EmbeddedResource Include="Resources\death_lines.md">
+      <LogicalName>Everheim.data.deathlines.md</LogicalName>
+    </EmbeddedResource>
+<!-- 作業台の段の床（StationFloor.cs。tools/station_floor.py が装備DB から作る・2026-12-06） -->
+    <EmbeddedResource Include="..\..\data\station_floor.tsv">
+      <LogicalName>Everheim.data.station_floor.tsv</LogicalName>
+    </EmbeddedResource>
+    <!-- 詠唱速度の正本（CastSpeed.cs。装備DB の gear_db.py も同じ表を読む） -->
+    <EmbeddedResource Include="..\..\data\cast_speed.tsv">
+      <LogicalName>Everheim.data.cast_speed.tsv</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,7 @@
+# 大鎌の連撃の段が1つしかない武器のとき（合図に段の数字が付かない）は、1段目と同じ動き
+name     = sc
+bundle   = everheim_pm_longsword.bundle
+clip     = everheim_pm_sc0
+events   = TrailOn@0.20, OnAttackTrigger@0.32, TrailOff@0.46
+fade     = 0.1
+fallback = battleaxe_attack0

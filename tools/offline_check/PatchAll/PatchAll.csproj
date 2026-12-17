@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ゲーム同梱の Mono で走らせる試験。net48 で作り、mscorlib はゲームの Managed のものに差し替わる -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>latest</LangVersion>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">../../../lib/bepinex</BepInExCoreDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(BepInExCoreDir)\Mono.Cecil.dll</HintPath><Private>false</Private></Reference>
+    <!-- 値の試験で Valheim の型を直に書くための参照。実行時はゲームの Managed のものが読まれる -->
+    <Reference Include="assembly_valheim"><HintPath>../../../lib/valheim/assembly_valheim.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>../../../lib/valheim/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

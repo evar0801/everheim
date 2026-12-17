@@ -1,0 +1,9 @@
+# 魔法の溜めの構え（両手の杖）＝両手で握りしめ、前に構える（2026-11-23 作者「両手の杖は両手で握りしめ、前に構える。」）
+# 手打ち: unity/EverheimMotionProject/magiccharge/magiccharge_spec.json を KeyPlayerMotions（EVERHEIM_KEY_SPEC=magiccharge_spec.json）で焼いた。2.4秒の繰り返し（杖の先がわずかに揺れる）
+# 差し込み先はバニラの上半身の溜めのステート（upperbody.staff_charge_start）。溜めの武器を持っている間だけ差し替える（MagicCharge.cs の MagicChargePose・PlayerMotion.GuardOf）
+name     = mc2h
+bundle   = everheim_pm_magiccharge.bundle
+clip     = everheim_pm_mc2h
+for      = magiccharge
+fade     = 0.1
+replace  = Charge Staff Start Charge, Charge Staff Loop

@@ -1,0 +1,36 @@
+{
+  "TargetFile": "magiceffects.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "詠唱速度のエンチャント（2026-11-30 作者「それぞれのepiclootのエンチャントの効果で合計で詠唱速度+12%」）。効く処理は dev/Everheim/CastSpeed.cs。",
+    "兜・胴・脚・肩に付く。杖は EpicLoot の ModifyMagicFireRate を詠唱速度へ換えて使う（表示の文もそろえる）。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.MagicItemEffects",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Type": "Everheim_CastSpeed",
+          "DisplayText": "$everheim_me_castspeed",
+          "Description": "$everheim_me_castspeed_desc",
+          "ValuesPerRarity": {
+            "Magic": { "MinValue": 1, "MaxValue": 2, "Increment": 1 },
+            "Rare": { "MinValue": 1, "MaxValue": 3, "Increment": 1 },
+            "Epic": { "MinValue": 2, "MaxValue": 4, "Increment": 1 },
+            "Legendary": { "MinValue": 3, "MaxValue": 5, "Increment": 1 },
+            "Mythic": { "MinValue": 4, "MaxValue": 6, "Increment": 1 }
+          },
+          "SelectionWeight": 10,
+          "Requirements": {
+            "AllowedItemTypes": [ "Helmet", "Chest", "Legs", "Shoulder" ]
+          }
+        }
+      ]
+    },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyMagicFireRate')].DisplayText", "Action": "Overwrite", "Value": "$everheim_me_castspeed" },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyMagicFireRate')].Description", "Action": "Overwrite", "Value": "$everheim_me_castspeed_desc" }
+  ]
+}

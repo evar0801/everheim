@@ -1,0 +1,288 @@
+{
+  "TargetFile": "loottables.json",
+  "Author": "Everheim",
+  "RequireAll": false,
+  "Priority": 100,
+  "_comment_why": [
+    "矢除けの指輪（EvRingProjectileWard・dev/Everheim/AccessoryRing.cs）をチェストから出す。EpicLoot の表から出た品は必ず魔法の品＝サブステータス付き",
+    "（2026-11-18 作者「チェストから出る指輪などがあるならそれは自動でサブステータス突きのやつにしよう」）。",
+    "調べた時点（2026-11-18・_verify3 の実効 loottables.json）でチェストから出る指輪は無かった（ModUtility の SilverRing・GoldRubyRing はこの構成に居ない品）。",
+    "指輪の重みは 0.6（2026-11-18 に 0.1 から上げた。宝箱の表を Everheim_LootTables_Chests.json で装備3＋1＋素材約2にしたので、出た品の約1割が指輪）。",
+    "レア度は土地の段で3つに分けた（Legendary は付けない＝指輪にレジェンダリの定義が無い）。指輪を作れる黒い森から。",
+    "RequireAll=false: 表に無いチェストの行は飛ばす（1つ外れても他は当たる）。チェストごとに1行（手元の tools/apply_epicloot_patches.py で確かめられる形）。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_fCrypt')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_blackforest')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_forestcrypt')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_trollcave')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_sunkencrypt')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_swamp')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_mountains')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_mountaincave')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            75,
+            20,
+            5,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_plains_stone')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            55,
+            32,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_heath')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            55,
+            32,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergrtown')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            55,
+            32,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergrtower')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            55,
+            32,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergr_loose_stone')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            55,
+            32,
+            13,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_charredfortress')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            40,
+            38,
+            22,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_ashland_stone')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            40,
+            38,
+            22,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_deepnorth_village')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "EvRingProjectileWard",
+          "Weight": 0.6,
+          "Rarity": [
+            40,
+            38,
+            22,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

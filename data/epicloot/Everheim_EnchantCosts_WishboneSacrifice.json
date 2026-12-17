@@ -1,0 +1,23 @@
+{
+  "TargetFile": "enchantcosts.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "2026-12-05 友人「叉骨が供物にできない」（キュー fb1205 J-5）。",
+    "供物は EnchantCostsHelper.GetSacrificeProducts が DisenchantProducts の最初に合った行を使う（EpicLoot 0.12 を逆コンパイルして読んだ）。",
+    "今の表は EpicLoot_Balanced の EnchantCosts_Disenchant が丸ごと上書きしていて、ボスの落とし物のうち叉骨（$item_wishbone）だけ行が無い。",
+    "叉骨は Everheim_LootTables_Balance で RestrictedItems（魔法にならない）なので、魔法の装飾品の行にも合わない＝どの行にも合わず一覧に出なかった。",
+    "量は 2026-09 の EpicLoot の実効値（docs/research/epicloot_effective/enchantcosts.json の $item_wishbone の行）と同じ。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.DisenchantProducts",
+      "Action": "AppendAll",
+      "Value": [
+        { "ItemNames": ["$item_wishbone"],
+          "Products": [{ "Item": "DustEpic", "Amount": 1 }, { "Item": "EssenceEpic", "Amount": 1 }, { "Item": "ReagentEpic", "Amount": 1 }] }
+      ]
+    }
+  ]
+}

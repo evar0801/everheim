@@ -1,0 +1,98 @@
+# 作業台の段の床。tools/station_floor.py が装備DB から作る（手で直さない）。ゲームは StationFloor.cs が読み、段を引き上げる（下げない）。
+prefab	name	tier	station	minStationLevel	before	why
+ArmorChestBoarHTD	狂猪の胴当て	草原	piece_workbench	2	1	F05 同じ段のバニラは Lv1〜2・F06 革のチュニック（8）より強い 14・その段は Lv2
+ArmorHelmetBoarHTD	狂猪の兜	草原	piece_workbench	2	1	F05 同じ段のバニラは Lv1〜2・F06 革の兜（8）より強い 14・その段は Lv2
+ArmorLegsBoarHTD	狂猪の脚当て	草原	piece_workbench	2	1	F05 同じ段のバニラは Lv1〜2・F06 革のズボン（8）より強い 14・その段は Lv2
+ArmorDragonslayerChest	ドラゴンスレイヤーの胸当て	山	forge	2	1	F05 同じ段のバニラは Lv1〜3・F06 狼の胸当て（26）より強い 32・その段は Lv2
+ArmorDragonslayerLegs	ドラゴンスレイヤーの脚当て	山	forge	2	1	F05 同じ段のバニラは Lv1〜3・F06 狼の脚の防具（26）より強い 32・その段は Lv2
+BMP_DrakeTotem	ドレイクのトーテム	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_WolfTotem	狼のトーテム	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_CrystalStaff	クリスタルの杖	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_CrystalWand	クリスタルのワンド	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_PolarWolfCape	霜牙のケープ	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_PolarWolfChest	霜牙の胸当て	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_PolarWolfHood	霜牙のフード	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_PolarWolfLegs	霜牙のズボン	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+VDS_AtlantianCrown	アトランティスの王冠	山	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+ArmorSerpentChest	蛇の鱗の胴鎧	平地	forge	2	1	F05 同じ段のバニラは Lv1〜4・F06 詰め物付きキュイラス（32）より強い 38・その段は Lv2
+ArmorSerpentLegs	蛇の鱗の脚甲	平地	forge	2	1	F05 同じ段のバニラは Lv1〜4・F06 詰め物付きすね当て（32）より強い 38・その段は Lv2
+ArmorSerpentCape	蛇の鱗のマント	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+ArmorWandererCape	放浪者のマント	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_VileTotem	ヴァイルのトーテム	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_CursedWand	呪われたワンド	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_VoodooStaff	呪術の杖	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_WarlocksCape	秘術織りのケープ	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_WarlocksHood	秘術織りのフード	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_WarlocksPants	秘術織りのズボン	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMR_WarlocksVest	秘術織りのベスト	平地	piece_workbench	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_YagluthsInheritence	ヤグルスの形見	霧の地	forge	2	1	F05 同じ段のバニラは Lv2〜2
+BWA_Broadsword	ブロードソード	霧の地	forge	2	1	F05 同じ段のバニラは Lv2〜2
+AxeFlametal_TW	炎金の斧	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+BMR_AncientWand	太古のワンド	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+BMR_FlametalStaff	炎金の杖	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+BWA_FlametalGreatSword	炎金の大剣	灰の地	blackforge	4	1	F05 同じ段のバニラは Lv3〜4・F06 誅罰のスレイヤーソード（198）より強い 294・その段は Lv4
+BWA_FlametalHammer	炎金の戦槌	灰の地	blackforge	4	1	F05 同じ段のバニラは Lv3〜4・F06 誅罰のスレイヤーソード（198）より強い 283・その段は Lv4
+BWA_FlametalSword	炎金の剣	灰の地	blackforge	4	1	F05 同じ段のバニラは Lv3〜4・F06 ダーンウィン（173）より強い 223・その段は Lv4
+BastardFlametal_TW	炎金のバスタードソード	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+BattleaxeFlametal_TW	炎金の双刃斧	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+DualKnifeFlametal_TW	炎金の双牙	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+FistFlametal_TW	炎金の鉤爪	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+SledgeFlametal_TW	炎金の大槌	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+Svandemcrescent	エメラルドの三日月斧	灰の地	blackforge	4	2	F05 同じ段のバニラは Lv3〜4・F06 ダーンウィン（173）より強い 233・その段は Lv4
+WarpikeFlametal_TW	炎金の戦槍	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+greendragonlance	エメラルドのランス	灰の地	blackforge	4	2	F05 同じ段のバニラは Lv3〜4・F06 ダーンウィン（173）より強い 233・その段は Lv4
+greendragonspear	エメラルドのフランベルジュ	灰の地	blackforge	4	2	F05 同じ段のバニラは Lv3〜4・F06 誅罰のスレイヤーソード（198）より強い 218・その段は Lv4
+heavybearchest	オーズの毛皮	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+heavybearhelm	語られざる恐怖	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+heavybearlegs	オーズの腰巻き	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+lagichest	炎竜の胸当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 48・その段は Lv3
+lagihelmalt	炎竜の兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 48・その段は Lv3
+lagipants	炎竜のすね当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 48・その段は Lv3
+sVandemDracoChest	翠竜の胸当て	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+sVandemDracoGreaves	翠竜のすね当て	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+sVandemDracohead	翠竜の兜	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+shawesomeslayercape	翠竜のケープ	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+shawfireproof	灰の地のイージス	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+slayerhelm	スレイヤーの兜	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+ss_ashcape	襟なしの灰のマント	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_dragonlordchest	竜王の胸当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_dragonlordhelm	竜王の冠	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_dragonlordlegs	竜王のすね当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_frodechest	テティスの鎧	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+ss_frodehelm	テティスの大兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+ss_frodelegs	テティスの脚当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+ss_korokchest	猛襲の胸当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+ss_korokhelm	猛襲の面頬	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+ss_koroklegs	猛襲の鉄靴	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+ss_serpentcape	蛇の鱗の外套	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_storrcape	厚手のロックスのケープ	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_storrchest	最後の英雄の胸当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+ss_storrhelm	最後の英雄の兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+ss_storrlegs	最後の英雄のすね当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+ss_wraithchest	レイスの胸当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_wraithhelm	レイスの仮面	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+ss_wraithlegs	レイスの脚当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+stjudechest	聖ユダの鎧	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+stjudehelm	聖ユダの鰭兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+stjudelegs	聖ユダの脚当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+svandemhidenbow	幻影の弓	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+svandemthroaxe	ドラクベイン	灰の地	blackforge	3	2	F05 同じ段のバニラは Lv3〜4
+sven2	竜騎士の大兜（眼帯）	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+sven2chest	竜騎士の黒板金鎧	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+sven2legs	竜騎士の腰巻き	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+sven3	竜騎士の大兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4
+trueskogchest	深き北の胸当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+trueskoghelm	深き北の兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+trueskoglegs	深き北の脚当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+warlordchest	将軍の肩鎧	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+warlordhelm	将軍の大兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+warlordlegs	将軍の戦靴	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+wschest	世界蛇の胸当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の胸当て（44）より強い 50・その段は Lv3
+wshelm	世界蛇の兜	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金の兜（44）より強い 50・その段は Lv3
+wslegs	世界蛇のすね当て	灰の地	blackforge	3	1	F05 同じ段のバニラは Lv3〜4・F06 炎金のすね当て（44）より強い 50・その段は Lv3
+BMP_AskvinTotem	アスクスヴィンのトーテム	灰の地	piece_magetable	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_BlazeArm	業火の魔銃	灰の地	piece_magetable	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_CharredTotem	黒焦げのトーテム	灰の地	piece_magetable	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_FrostArm	氷結の魔銃	灰の地	piece_magetable	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_ValkyrieTotem	堕ちたヴァルキリーのトーテム	灰の地	piece_magetable	2	1	F05 同じ段のバニラは Lv2〜2
+BMP_VenomArm	猛毒の魔銃	灰の地	piece_magetable	2	1	F05 同じ段のバニラは Lv2〜2

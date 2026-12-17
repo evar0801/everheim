@@ -1,0 +1,23 @@
+{
+  "TargetFile": "enchantingupgrades.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "草原の施策3（meadows_design.md §1・[V-028]・[V-029]）: エンチャント台の機能を最初から全部開ける（DefaultFeatureLevels を全部 0）。",
+    "決めたのに入っていなかった（2026-10-30 草原セッションの敵対性評価で発見。取り下げの記録は無い）。",
+    "今は MajesticBalances_2.0 の Majestic_EnchantingUpgrades_Balanced.json（Priority 既定 500）が Sacrifice 以外を -1（閉じている）にしている。",
+    "Priority は小さい方が後に当たって勝つ（BuildPatchedConfig が Priority の降順）ので 100 にした。",
+    "Upgrades Active = true のままなので、1段目より上の強化（UpgradeCosts）はこれまでどおり素材が要る。",
+    "2026-11-18: Majestic を外し、EpicLoot 0.15.6 の素の値が土台になった。0.15 で増えたルーン（Rune）と保管（Storage）も同じく最初から開ける。",
+    "  作者（逐語）:「私が最初に考えた調整内容でいいよ。それを最新バージョン向けにすればいい。」"
+  ],
+  "Patches": [
+    { "Path": "$.DefaultFeatureLevels.ConvertMaterials", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.DefaultFeatureLevels.Enchant", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.DefaultFeatureLevels.Augment", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.DefaultFeatureLevels.Disenchant", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.DefaultFeatureLevels.Rune", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.DefaultFeatureLevels.Storage", "Action": "Overwrite", "Value": 0 }
+  ]
+}

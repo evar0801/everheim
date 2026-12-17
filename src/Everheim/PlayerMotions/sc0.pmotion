@@ -1,0 +1,8 @@
+# 大鎌の1段目＝低い横薙ぎ。素材は Mixamo「Great Sword Slash」の低い振り（slash (5)・×1.2）。Claude の推奨（作者未決裁）
+# 武器の側は WAAM の yml で Primary を `evpm:sc|battleaxe_attack`（tools/greatsword_classes.py の scythe）
+name     = sc0
+bundle   = everheim_pm_longsword.bundle
+clip     = everheim_pm_sc0
+events   = TrailOn@0.20, OnAttackTrigger@0.32, TrailOff@0.46, Chain@0.48
+fade     = 0.1
+fallback = battleaxe_attack0

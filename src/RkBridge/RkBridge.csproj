@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    RkBridge - respawnkeeper が読みたい行だけを、我々が決めた形で吐くサーバー mod。
+
+    なぜ Everheim に足さず別 dll にしたか:
+      1. Everheim はバランス調整レイヤーで、これは運用側の配管。寿命も理由も別。
+      2. Everheim は別セッションが日常的にビルドし直している。相乗りすると衝突する。
+      3. 「respawnkeeper が読む契約」は他ゲームにも移す概念なので、
+         ゲーム内容の mod に埋めない方が後で困らない。
+
+    TargetFramework の根拠は dev\Everheim\Everheim.csproj と BUILD_NOTES.md に同じ。
+    netstandard2.0 にすると CS1705（netstandard 2.0.0.0 と 2.1.0.0 の食い違い）で落ちる。
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>RkBridge</AssemblyName>
+    <RootNamespace>RkBridge</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+
+    <!--
+      🔴 参照は「サーバーが実際に動かしているアセンブリ」を第一候補にする。
+      refs\post1.0_build25185596 はスナップショットで、専用サーバーの実機は
+      buildid 25253791。Harmony のパッチ対象がずれると MissingMethodException /
+      Ambiguous match になり、2026-09-14 に別セッションがそれで丸一日溶かしている。
+      Managed が読めない環境では refs\ に落ちる。
+    -->
+    <ValheimManagedDir>C:\Program Files (x86)\Steam\steamapps\common\Valheim dedicated server\valheim_server_Data\Managed</ValheimManagedDir>
+    <ValheimRefsDir Condition="'$(ValheimRefsDir)' == ''">..\..\lib\valheim</ValheimRefsDir>
+    <VRef Condition="Exists('$(ValheimManagedDir)\assembly_valheim.dll')">$(ValheimManagedDir)</VRef>
+    <VRef Condition="'$(VRef)' == ''">$(ValheimRefsDir)</VRef>
+
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">..\..\lib\bepinex</BepInExCoreDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="assembly_valheim">
+      <HintPath>$(VRef)\assembly_valheim.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(VRef)\assembly_utils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(VRef)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(VRef)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

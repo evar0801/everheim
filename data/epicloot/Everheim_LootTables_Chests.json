@@ -1,0 +1,1196 @@
+{
+  "TargetFile": "loottables.json",
+  "Author": "Everheim",
+  "RequireAll": false,
+  "Priority": 150,
+  "_comment_why": [
+    "宝箱の中身を、だいたい EpicLoot の品（魔法の装備・指輪・エンチャント素材）とお金でいっぱいにする（2026-11-18）。",
+    "作者の言葉:「そのチェストの中身を大体epiclootの品とお金でいっぱいになる様にしよう。」「あとは、エンチャント付きの指輪やエンチャント素材だね。地域によってバランスを調整してほしい。」",
+    "前: 宝箱の Loot は MagicMaterials だけで、0個の目が48〜78%（草原の combat だけ装備が出た）。",
+    "後: 段ごとに、その段とひとつ上の段の装備（重み3:1）と、段に合った素材の組。出る数は草原1〜3・黒い森以降2〜4。レア度は段が上がるほど上に寄せる。",
+    "Priority 150 ＝ Everheim の他のパッチ（100）より先に当たる。矢除けの指輪（Everheim_LootTables_ProjectileRing.json・100）はこの後に AppendAll で足されるので消えない。",
+    "TreasureChest_meadows_01（アーリーアックスの斧頭が出る草原の宝箱）は表に行が無かったので足した。お金と斧頭の確率は Everheim 本体（dev/Everheim/ChestLoot.cs・265_ChestLoot）が持つ。",
+    "ハルドールの宝の地図の宝箱（TreasureMapChest_*）とヒルディルの墓所の宝箱（*_hildir）は触らない（作者「ハルドールとヒルディルのクエストチェスト以外」）。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_meadows')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          1,
+          55
+        ],
+        [
+          2,
+          35
+        ],
+        [
+          3,
+          10
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_meadows')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier0Everything",
+          "Weight": 3,
+          "Rarity": [
+            85,
+            13,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "Item": "Tier1Everything",
+          "Weight": 1,
+          "Rarity": [
+            85,
+            13,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Object": "TreasureChest_meadows_01",
+          "Drops": [
+            [
+              1,
+              55
+            ],
+            [
+              2,
+              35
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "Loot": [
+            {
+              "Item": "Tier0Everything",
+              "Weight": 3,
+              "Rarity": [
+                85,
+                13,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier1Everything",
+              "Weight": 1,
+              "Rarity": [
+                85,
+                13,
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "MaterialsA",
+              "Weight": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_meadows_combat')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          1,
+          55
+        ],
+        [
+          2,
+          35
+        ],
+        [
+          3,
+          10
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_meadows_combat')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier0Everything",
+          "Weight": 3,
+          "Rarity": [
+            85,
+            13,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "Item": "Tier1Everything",
+          "Weight": 1,
+          "Rarity": [
+            85,
+            13,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_meadows_buried')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          1,
+          55
+        ],
+        [
+          2,
+          35
+        ],
+        [
+          3,
+          10
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_meadows_buried')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier0Everything",
+          "Weight": 3,
+          "Rarity": [
+            85,
+            13,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "Item": "Tier1Everything",
+          "Weight": 1,
+          "Rarity": [
+            85,
+            13,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_blackforest')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_blackforest')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier1Everything",
+          "Weight": 3,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "Tier2Everything",
+          "Weight": 1,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 1.5
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_forestcrypt')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_forestcrypt')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier1Everything",
+          "Weight": 3,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "Tier2Everything",
+          "Weight": 1,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 1.5
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_fCrypt')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_fCrypt')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier1Everything",
+          "Weight": 3,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "Tier2Everything",
+          "Weight": 1,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 1.5
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_trollcave')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_trollcave')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier1Everything",
+          "Weight": 3,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "Tier2Everything",
+          "Weight": 1,
+          "Rarity": [
+            65,
+            28,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 1.5
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.5
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_sunkencrypt')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          15
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_sunkencrypt')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier2Everything",
+          "Weight": 3,
+          "Rarity": [
+            55,
+            32,
+            11,
+            2,
+            0
+          ]
+        },
+        {
+          "Item": "Tier3Everything",
+          "Weight": 1,
+          "Rarity": [
+            55,
+            32,
+            11,
+            2,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_swamp')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          15
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_swamp')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier2Everything",
+          "Weight": 3,
+          "Rarity": [
+            55,
+            32,
+            11,
+            2,
+            0
+          ]
+        },
+        {
+          "Item": "Tier3Everything",
+          "Weight": 1,
+          "Rarity": [
+            55,
+            32,
+            11,
+            2,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_mountains')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          15
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_mountains')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier3Everything",
+          "Weight": 3,
+          "Rarity": [
+            45,
+            35,
+            16,
+            4,
+            0
+          ]
+        },
+        {
+          "Item": "Tier4Everything",
+          "Weight": 1,
+          "Rarity": [
+            45,
+            35,
+            16,
+            4,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_mountaincave')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          15
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_mountaincave')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier3Everything",
+          "Weight": 3,
+          "Rarity": [
+            45,
+            35,
+            16,
+            4,
+            0
+          ]
+        },
+        {
+          "Item": "Tier4Everything",
+          "Weight": 1,
+          "Rarity": [
+            45,
+            35,
+            16,
+            4,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.4
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_plains_stone')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          45
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          20
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_plains_stone')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier4Everything",
+          "Weight": 3,
+          "Rarity": [
+            35,
+            38,
+            21,
+            6,
+            0
+          ]
+        },
+        {
+          "Item": "Tier5Everything",
+          "Weight": 1,
+          "Rarity": [
+            35,
+            38,
+            21,
+            6,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 0.5
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.6
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_heath')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          45
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          20
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_heath')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier4Everything",
+          "Weight": 3,
+          "Rarity": [
+            35,
+            38,
+            21,
+            6,
+            0
+          ]
+        },
+        {
+          "Item": "Tier5Everything",
+          "Weight": 1,
+          "Rarity": [
+            35,
+            38,
+            21,
+            6,
+            0
+          ]
+        },
+        {
+          "Item": "MaterialsA",
+          "Weight": 0.5
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.6
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergrtown')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          45
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          20
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergrtown')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier5Everything",
+          "Weight": 3,
+          "Rarity": [
+            25,
+            40,
+            26,
+            8,
+            1
+          ]
+        },
+        {
+          "Item": "Tier6Everything",
+          "Weight": 1,
+          "Rarity": [
+            25,
+            40,
+            26,
+            8,
+            1
+          ]
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergrtower')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          45
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          20
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergrtower')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier5Everything",
+          "Weight": 3,
+          "Rarity": [
+            25,
+            40,
+            26,
+            8,
+            1
+          ]
+        },
+        {
+          "Item": "Tier6Everything",
+          "Weight": 1,
+          "Rarity": [
+            25,
+            40,
+            26,
+            8,
+            1
+          ]
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergr_loose_stone')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          45
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          20
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_dvergr_loose_stone')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier5Everything",
+          "Weight": 3,
+          "Rarity": [
+            25,
+            40,
+            26,
+            8,
+            1
+          ]
+        },
+        {
+          "Item": "Tier6Everything",
+          "Weight": 1,
+          "Rarity": [
+            25,
+            40,
+            26,
+            8,
+            1
+          ]
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.8
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.2
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_charredfortress')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          40
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_charredfortress')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier6Everything",
+          "Weight": 3,
+          "Rarity": [
+            15,
+            37,
+            32,
+            14,
+            2
+          ]
+        },
+        {
+          "Item": "Tier7Everything",
+          "Weight": 1,
+          "Rarity": [
+            15,
+            37,
+            32,
+            14,
+            2
+          ]
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.6
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.3
+        },
+        {
+          "Item": "MaterialsF",
+          "Weight": 0.05
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_ashland_stone')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          40
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_ashland_stone')].Loot",
+      "Action": "Overwrite",
+      "Value": [
+        {
+          "Item": "Tier6Everything",
+          "Weight": 3,
+          "Rarity": [
+            15,
+            37,
+            32,
+            14,
+            2
+          ]
+        },
+        {
+          "Item": "Tier7Everything",
+          "Weight": 1,
+          "Rarity": [
+            15,
+            37,
+            32,
+            14,
+            2
+          ]
+        },
+        {
+          "Item": "MaterialsB",
+          "Weight": 0.6
+        },
+        {
+          "Item": "MaterialsC",
+          "Weight": 1
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.3
+        },
+        {
+          "Item": "MaterialsF",
+          "Weight": 0.05
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_deepnorth_village')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          40
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_deepnorth_village')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.6
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.3
+        },
+        {
+          "Item": "MaterialsF",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_memorial_buried')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          40
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'TreasureChest_memorial_buried')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.6
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.3
+        },
+        {
+          "Item": "MaterialsF",
+          "Weight": 0.1
+        }
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'Morkhalla_ChestAncient')].Drops",
+      "Action": "Overwrite",
+      "Value": [
+        [
+          2,
+          40
+        ],
+        [
+          3,
+          35
+        ],
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    {
+      "Path": "$.LootTables[?(@.Object == 'Morkhalla_ChestAncient')].Loot",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Item": "MaterialsC",
+          "Weight": 0.6
+        },
+        {
+          "Item": "MaterialsD",
+          "Weight": 0.3
+        },
+        {
+          "Item": "MaterialsF",
+          "Weight": 0.1
+        }
+      ]
+    }
+  ]
+}

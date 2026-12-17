@@ -1,0 +1,8 @@
+# 挑発＝盾を構えたまま、盾の真横で剣を水平に振り、剣の先の側で盾の面を3回叩く（2026-11-18 作者「盾の真横で武器を水平に振るぐらいが良い」）。初めは（作者 2026-11-18「これより無骨に盾を叩きながら、姿勢をガードの構えで…武器の先端らへんで盾を叩いてほしい」）
+# 手打ち: unity/EverheimMotionProject/taunt/taunt_spec.json を KeyPlayerMotions（EVERHEIM_KEY_SPEC=taunt_spec.json）で焼いた。中身 1.4秒 → 全体 2.0秒（抜けは 0.7）
+# 当たり 0.27・0.64・1.05秒（3回目が一番重い）。技の側からは `bundle:taunt` で呼ぶ（Taunt.cs の 107_Taunt Animation）
+name     = taunt
+bundle   = everheim_pm_taunt.bundle
+clip     = everheim_pm_taunt
+fade     = 0.12
+fallback = emote_challenge

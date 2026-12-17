@@ -1,0 +1,23 @@
+{
+  "TargetFile": "itemsorter.json",
+  "Author": "Everheim",
+  "RequireAll": false,
+  "Priority": 100,
+  "_comment_why": [
+    "2026-11-18 作者「草原の蠅取りから沼の未鑑定装備通称ガチャ石が出た。修正」。",
+    "EpicLoot 0.15 の CreatureSorter は、表を持たない mod の生き物を段へ自動で振り分ける。MonsterLabZ の GreenSpider（蠅取り・$enemy_jumpingspider）と TreeSpider（木クモ）は",
+    "落とし物にウーズ（沼の素材）があるので『Swamp (drops)』＝Tier3Mob にされていた（サーバーの config/EpicLoot/creaturesorter-report.txt）。",
+    "未鑑定品の地域は当たった品の段で決まる（LootRoller.TrySpawnUnidentified）ので、沼のガチャ石が出ていた。",
+    "MonsterLabZ の定義（Spiders.cs）では2匹とも草原（Biome 1）なので、Overrides で草原に固定する（Tier0Mob になる）。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.CreatureSorter.Overrides",
+      "Action": "Merge",
+      "Value": {
+        "GreenSpider": { "Biome": "Meadows" },
+        "TreeSpider": { "Biome": "Meadows" }
+      }
+    }
+  ]
+}

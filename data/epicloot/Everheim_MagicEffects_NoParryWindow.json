@@ -1,0 +1,18 @@
+{
+  "TargetFile": "magiceffects.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "パリィの受付時間を延ばす ModifyParryWindow を抽選から外す（DECISIONS.md のパリィ決裁）。",
+    "Requirements を NoRoll で Overwrite。定義は残るので既存の魔法アイテムは壊れない。",
+    "legendaries.json に ModifyParryWindow を GuaranteedMagicEffects で持つものは無い（決裁時に確認済み）ので NoRoll だけで消し切れる。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.MagicItemEffects[?(@.Type == 'ModifyParryWindow')].Requirements",
+      "Action": "Overwrite",
+      "Value": { "NoRoll": true }
+    }
+  ]
+}

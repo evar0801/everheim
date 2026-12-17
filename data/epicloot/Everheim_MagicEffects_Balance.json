@@ -1,0 +1,36 @@
+{
+  "TargetFile": "magiceffects.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "2026-11-18: JewelHeim-EpicLoot_Balanced（MajesticBalances_2.0）を外し、EpicLoot 0.15.6 の素の値を土台にした。そのうえでの作者の調整。",
+    "作者（逐語）:「完璧なコードを目指したいな。正直調整modはEverheimだけで十分。…確実なのは、古いのはいらない。良い要素があったらそれだけコードとして抽出しよう。」",
+    "・収集の効果（採掘効率上昇・伐採効率上昇・つるはし・釣りのスキル）は素の重みのまま（Majestic は 1/20〜1/10 にしていた）。",
+    "・羽のような軽さ（Weightless・持ち物の重さ0）: Majestic は抽選から消していた → 消さずに出にくく（素 5 → 0.5）。",
+    "・Majestic が消していた17種: 致命傷時の◯◯（10種）・HP低下時効果の発動のしきい値・金の力・幸運・二連魔法・三連射・バルクアップ → 消さずに出にくく（素 2〜10 → 0.5）。",
+    "  作者のバランス観「消すより確率を下げる」（元のリポジトリ/CLAUDE.md）。",
+    "・致命傷時の移動速度だけは消したまま（移動速度を上げる効果は完全に消す＝Everheim_MagicEffects_Mobility.json と同じ考え）。",
+    "値・付く部位・組み合わせは素の EpicLoot のまま（Majestic の値は 0.11.4 向けで古い）。"
+  ],
+  "Patches": [
+    { "Path": "$.MagicItemEffects[?(@.Type == 'Weightless')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'CoinHoarder')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyHealthRegenLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyStaminaRegenLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyEitrRegenLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyArmorLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyDamageLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyBlockPowerLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyParryLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyAttackSpeedLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'AvoidDamageTakenLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'LifeStealLowHealth')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'Luck')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'DoubleMagicShot')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'TripleBowShot')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'BulkUp')].SelectionWeight", "Action": "Overwrite", "Value": 0.5 },
+    { "Path": "$.MagicItemEffects[?(@.Type == 'ModifyMovementSpeedLowHealth')].Requirements", "Action": "Overwrite", "Value": { "NoRoll": true } }
+  ]
+}

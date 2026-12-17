@@ -1,0 +1,11 @@
+# 兜割（戦斧の空中の叩きつけ）。作り方は docs/research/motion_kabutowari/（姿勢の表 kabutowari_build.cs・python tools/player_motion.py make / export）
+# 技の側からは `bundle:kabutowari` で呼ぶ（KabutoWari.cs の cfg 105_KabutoWari Animation）。
+name     = kabutowari
+bundle   = everheim_pm_kabutowari.bundle
+clip     = everheim_kabutowari
+# 0.16 跳び上がりながら右肩に担ぐ / 0.30 大きく反って振りかぶる / 0.40 頂点の溜め / 0.46〜0.52 ゆっくり振り出して一気に叩きつける / 0.60 深く沈む / 1.35 構え（ここで抜け始め＝1.93×0.7）
+events   = TrailOn@0.42, OnAttackTrigger@0.52, TrailOff@0.62
+# 入るときのクロスフェード（秒）。跳んでいる最中の姿勢から入るので短め
+fade     = 0.08
+# この動きを持っていない人の画面で代わりに鳴らすバニラの合図（戦斧の1撃目）
+fallback = battleaxe_attack0

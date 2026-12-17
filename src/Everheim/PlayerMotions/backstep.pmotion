@@ -1,0 +1,8 @@
+# 跳び退き＝構えたまま沈んで蹴り、足を前に残して後ろへ浮き、着地で沈んで構えへ戻る（2026-11-21 作者「跳び退きの専用モーションも作って。」）
+# 手打ち: unity/EverheimMotionProject/backstep/backstep_spec.json を KeyPlayerMotions（EVERHEIM_KEY_SPEC=backstep_spec.json）で焼いた。中身 0.45秒 → 全体 0.64秒（跳ぶ間 0.6秒は蠅取りと同じ）。浮いている間に両脚を前（相手の側）へ約0.8m投げ出す形。腰は約5cmしか上げない（上げると脚が畳まれて足先が膝の下に入る）（2026-11-21 作者「もう少し、足を前に出して跳んだ感が欲しい。」）
+# 当たりは無い。動かすのは Backstep.cs（後ろへ 3.5m）で、この動きは体の姿勢だけ。技の側からは `bundle:backstep`（280_Backstep の SkillAnimation）
+name     = backstep
+bundle   = everheim_pm_backstep.bundle
+clip     = everheim_pm_backstep
+fade     = 0.08
+fallback = 

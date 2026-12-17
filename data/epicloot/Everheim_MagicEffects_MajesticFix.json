@@ -1,0 +1,71 @@
+{
+  "TargetFile": "magiceffects.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "🔴 MajesticBalances_2.0 のパッチ2件が、EpicLoot 0.14.5 で **不発になっている**のを埋め戻す。",
+    "  実機ログ（2026-09-14 17:35）:",
+    "    Required Patch (Majestic_MagicEffects_Balanced.json)",
+    "      path ($.MagicItemEffects[?(@.Type == 'ModifyAttackSpeed')].Requirements.ExcludedSkillTypes)",
+    "      failed to select any tokens in target file (magiceffects)!",
+    "    同 ($.MagicItemEffects[?(@.Type == 'Duelist')].Requirements.AllowedSkillTypes)",
+    "",
+    "  原因: EpicLoot が 0.11.4 系 → **0.14.5** に上がったとき、同梱デフォルトの",
+    "  magiceffects.json から `ExcludedSkillTypes` と `AllowedSkillTypes` の **キー自体が消えた**。",
+    "  Majestic は `Action: \"Overwrite\"`（＝既にあるキーを差し替える）で書いているので、",
+    "  **キーが無い相手には JSONPath が1件もヒットせず、そのパッチだけ捨てられる**。",
+    "  EpicLoot 側のスキーマからフィールドが消えたわけではない（dll に文字列が実在する）ので、",
+    "  `Action: \"Add\"` + `PropertyName` で足し直せば効く。",
+    "",
+    "  🔴 EpicLoot_Balanced 1.1.2 の manifest は今も **RandyKnapp-EpicLoot-0.11.4 依存**のまま。",
+    "  EpicLoot が上がるたび同種の空振りが増える。経緯は DECISIONS.md [V-102追記5]。"
+  ],
+  "_comment_why_here": [
+    "なぜ Majestic のファイルを直接直さないのか:",
+    "  ・他人の配布物の改変になる（CLAUDE.md の境界）",
+    "  ・EpicLoot_Balanced を更新すると r2modman に上書きされて **再発する**",
+    "  ⇒ Everheim 側で足す。Priority 100 ＝ Majestic（無指定＝500）より **後に適用され勝つ**。",
+    "  🔴 代償: Majestic 側の Overwrite は空振りし続けるので、**ログの Error 2行は消えない**。",
+    "     作者の判断（2026-09-14）で「赤は消さなくていい。実害を直すのが目的」なので許容する。"
+  ],
+  "_comment_verify": [
+    "効いたかの確かめ方（設定値ではなく結果で見る）:",
+    "  起動後に BepInEx/config/EpicLoot/baseconfig/magiceffects.json を開き、",
+    "    ModifyAttackSpeed.Requirements の末尾に \"ExcludedSkillTypes\": [\"BloodMagic\"]",
+    "    Duelist.Requirements の末尾に \"AllowedSkillTypes\": [\"Swords\",\"Spears\",\"Knives\",\"Clubs\"]",
+    "  が **足されていること**。EpicLoot はパッチ結果をファイルへ書き戻す設計なので実物で見える。"
+  ],
+  "Patches": [
+    {
+      "_comment": [
+        "攻撃速度上昇が血の魔術（BloodMagic）装備に乗らないようにする。",
+        "Majestic の元の意図をそのまま復元したもの。"
+      ],
+      "Path": "$.MagicItemEffects[?(@.Type == 'ModifyAttackSpeed')].Requirements",
+      "Action": "Add",
+      "PropertyName": "ExcludedSkillTypes",
+      "Value": [
+        "BloodMagic"
+      ]
+    },
+    {
+      "_comment": [
+        "決闘者（Duelist）を 剣・槍・ナイフ・棍棒 に限る。",
+        "🔴 0.14.5 は代わりに \"ItemUsesStaminaOnAttack\": true という別の絞り方を入れており、",
+        "  それは残る。Requirements は AND なので結果は",
+        "  「片手武器 ∧ スタミナ消費攻撃 ∧ 剣/槍/ナイフ/棍棒」＝ Majestic の意図より**さらに狭い**。",
+        "  望ましい方向なので Requirements 全体の Overwrite はしない。"
+      ],
+      "Path": "$.MagicItemEffects[?(@.Type == 'Duelist')].Requirements",
+      "Action": "Add",
+      "PropertyName": "AllowedSkillTypes",
+      "Value": [
+        "Swords",
+        "Spears",
+        "Knives",
+        "Clubs"
+      ]
+    }
+  ]
+}

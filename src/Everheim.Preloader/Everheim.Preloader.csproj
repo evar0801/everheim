@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Everheim の preloader patcher。
+    BepInEx がプラグインを読み込む「前」に、メモリ上の assembly_valheim へ手を入れる。
+
+    仕事はいまのところ1つだけ:
+      1.0 で const（Literal）化されたフィールドを、実体を持つ通常の static フィールドへ戻す。
+      これをやらないと、pre1.0 向けにビルドされた mod の `ldsfld` が解決できず落ちる。
+      経緯は DECISIONS.md [V-036][V-036追記]、検証は tools/ConstUnseal。
+
+    🔴 ゲームのファイルは書き換えない。BepInEx が渡してくるメモリ上の AssemblyDefinition を触るだけ。
+
+    TargetFramework の根拠:
+      src/BUILD_NOTES.md にある通り、Everheim 本体は Unity のアセンブリを参照するため
+      netstandard2.1 が必要だった（2.0 だと CS1705）。
+      この patcher は Unity を一切参照せず Mono.Cecil と BepInEx だけなので netstandard2.0 で足りる。
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AssemblyName>Everheim.Preloader</AssemblyName>
+    <RootNamespace>Everheim.Preloader</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">..\..\lib\bepinex</BepInExCoreDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>$(BepInExCoreDir)\Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

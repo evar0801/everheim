@@ -1,0 +1,37 @@
+{
+  "TargetFile": "loottables.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "2026-11-18: Majestic（EpicLoot_Balanced）から「良い要素」として抜き出したもの（作者:「良い要素があったらそれだけコードとして抽出しよう」）。",
+    "・魔法の品にしない物: ウィッシュボーン・ドヴェルグの頭飾り・力の帯（メギンギョルズ）・アンドヴァラナウト（Majestic と同じ4品）。",
+    "・Therzie Monstrum の敵17種: 素の EpicLoot には表が無く何も落とさない。Majestic は魔法の素材の表を当てていた。",
+    "  ここでは素の段の表へつなぐ（出る土地と近いバニラの敵から決めた。Crawler_TW と DaggerFang_TW の土地は確かめていない）。",
+    "  牙猪=草原〜黒い森の段（Tier1）・古のシャーマン=黒い森のシャーマン（Tier2）・腐った大鹿とクローラー=沼（Tier3）・",
+    "  北極狼=山（Tier4）・嵐のカルト信者=フェンリングの信者（Tier5）・嵐のフェンリング=フェンリング（Tier5 の強敵）・ダガーファング=平地（Tier5）・",
+    "  スルトの小鬼・骨・猟犬=灰の地の雑魚（Tier7）・竜・戦の使者・予見者とヨトゥン3種=灰の地／極北の強敵（Tier8）。"
+  ],
+  "Patches": [
+    { "Path": "$.RestrictedItems", "Action": "AppendAll", "Value": [ "Wishbone", "HelmetDverger", "BeltStrength", "Andvaranaut" ] },
+    { "Path": "$.LootTables", "Action": "AppendAll", "Value": [
+      { "Object": "Razorback_TW", "RefObject": "Tier1Mob" },
+      { "Object": "GDAncientShaman_TW", "RefObject": "Tier2Mob" },
+      { "Object": "RottingElk_TW", "RefObject": "Tier3Mob" },
+      { "Object": "Crawler_TW", "RefObject": "Tier3Mob" },
+      { "Object": "ArcticWolf_TW", "RefObject": "Tier4Mob" },
+      { "Object": "StormCultist_TW", "RefObject": "Tier5Mob" },
+      { "Object": "StormFenring_TW", "RefObject": "Tier5EliteMob" },
+      { "Object": "DaggerFang_TW", "RefObject": "Tier5Mob" },
+      { "Object": "SurtrImp_TW", "RefObject": "Tier7Mob" },
+      { "Object": "SurtrBones_TW", "RefObject": "Tier7Mob" },
+      { "Object": "SurtrHound_TW", "RefObject": "Tier7Mob" },
+      { "Object": "SurtrDrake_TW", "RefObject": "Tier8Mob" },
+      { "Object": "SurtrWarbringer_TW", "RefObject": "Tier8Mob" },
+      { "Object": "SurtrSeer_TW", "RefObject": "Tier8Mob" },
+      { "Object": "JotunnBladefist_TW", "RefObject": "Tier8Mob" },
+      { "Object": "JotunnShaman_TW", "RefObject": "Tier8Mob" },
+      { "Object": "JotunnWolf_TW", "RefObject": "Tier8Mob" }
+    ] }
+  ]
+}

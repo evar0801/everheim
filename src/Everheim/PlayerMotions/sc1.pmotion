@@ -1,0 +1,7 @@
+# 大鎌の2段目＝返しの横薙ぎ。素材は KayKit（CC0）Melee_2H_Attack_Slice（×1.1）。Claude の推奨（作者未決裁）
+name     = sc1
+bundle   = everheim_pm_longsword.bundle
+clip     = everheim_pm_sc1
+events   = TrailOn@0.25, OnAttackTrigger@0.37, TrailOff@0.50, Chain@0.52
+fade     = 0.1
+fallback = battleaxe_attack1

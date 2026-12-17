@@ -1,0 +1,17 @@
+{
+  "TargetFile": "adventuredata.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "2026-11-18: Majestic（EpicLoot_Balanced）から「良い要素」として抜き出したもの（作者:「良い要素があったらそれだけコードとして抽出しよう」）。",
+    "収集は楽に（元のリポジトリ/CLAUDE.md のバランス観）: 宝の地図と依頼の入れ替わりを 7 日 → 4 日、宝の地図の最初の範囲を 500 → 250 m、",
+    "範囲が広がるまでの枚数を 3 → 10 枚（近くの宝が長く続く）。値は Majestic と同じ。"
+  ],
+  "Patches": [
+    { "Path": "$.TreasureMap.RefreshInterval", "Action": "Overwrite", "Value": 4 },
+    { "Path": "$.TreasureMap.StartRadiusMax", "Action": "Overwrite", "Value": 250 },
+    { "Path": "$.TreasureMap.IncreaseRadiusCount", "Action": "Overwrite", "Value": 10 },
+    { "Path": "$.Bounties.RefreshInterval", "Action": "Overwrite", "Value": 4 }
+  ]
+}

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Everheim のローダー（2026-11-14・docs/design/auto_update_requirements.md）。
+    友人の一式に入れる小さなプラグイン。めったに変えない。
+    Everheim 本体と自作の VNEI を「中身」としてバイト列から読み込み、サーバーから署名つきの新しい版を受け取って、
+    ゲームの再起動で新しい版を読む（README の「サーバーまわり」）。
+    TargetFramework は Everheim と同じ netstandard2.1（理由は src/BUILD_NOTES.md）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Everheim.Loader</AssemblyName>
+    <RootNamespace>Everheim.Loader</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ValheimRefsDir Condition="'$(ValheimRefsDir)' == ''">..\..\lib\valheim</ValheimRefsDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">..\..\lib\bepinex</BepInExCoreDir>
+  </PropertyGroup>
+
+  <!-- test/ の下は手元の試験（HttpBench など）。ローダーには入れない -->
+  <ItemGroup>
+    <Compile Remove="test/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(BepInExCoreDir)\Mono.Cecil.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="assembly_valheim"><HintPath>$(ValheimRefsDir)\assembly_valheim.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>$(ValheimRefsDir)\assembly_utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(ValheimRefsDir)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ValheimRefsDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ValheimRefsDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(ValheimRefsDir)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

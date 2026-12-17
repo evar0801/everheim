@@ -1,0 +1,37 @@
+{
+  "TargetFile": "enchantcosts.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "鑑定（ガチャ石）の口を3つにする（2026-11-25 作者「鑑定方法を3種類に分け、一番弱い鑑定は消費が5コインで…アクセサリーに…付与したのを輩出する、次の鉄の褒賞印とその段の鉱石を5個使用する鉄の鑑定は…金の鑑定は今まで通り」）。",
+    "Accessory＝装飾品の鑑定（コイン5）: 中身は EpicLoot の付呪の無い装飾品3つ（Everheim_IdentifyAccessories）。付く付呪の等級はガチャ石の等級（EpicLoot の鑑定のまま）。",
+    "Iron＝鉄の鑑定（鉄の報奨印1＋その段の鉱石5）: 一覧は今の段の武器・防具・盾（Everheim_Gear_TierN）。80% を一つ前の段の装備に、今の段に残った品の 0.3% を限定に、Everheim のコード（GachaLimited.cs）が差し替える。鉱石は段で変わるので、GachaLimited_IronOre が EnchantCostsHelper.GetIdentifyCosts の後で足す。",
+    "Gold＝財宝掘り（金の報奨印5＋コイン100）: 2026-11-23 のまま。中身は段階の TierNEverything、限定 10%。",
+    "Remove は辞書の値に当てると JProperty から外せず落ちうるので、IdentifyTypes を丸ごと Overwrite する。並び順＝画面の選ぶ欄の順（先頭が既定。字が合わないとき EpicLoot は先頭＝一番安い口として扱う）。",
+    "各口の値段に、段階と希少度ごとの IdentifyCosts（火打石・青銅…）が足される（EnchantCostsHelper.GetIdentifyCosts）。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.IdentifyTypes",
+      "Action": "Overwrite",
+      "Value": {
+        "Accessory": {
+          "localization": "$everheim_identify_trinket",
+          "BiomeLootLists": { "none": ["Everheim_IdentifyAccessories"], "Meadows": ["Everheim_IdentifyAccessories"], "BlackForest": ["Everheim_IdentifyAccessories"], "Ocean": ["Everheim_IdentifyAccessories"], "Swamp": ["Everheim_IdentifyAccessories"], "Mountain": ["Everheim_IdentifyAccessories"], "Plains": ["Everheim_IdentifyAccessories"], "Mistlands": ["Everheim_IdentifyAccessories"], "AshLands": ["Everheim_IdentifyAccessories"], "DeepNorth": ["Everheim_IdentifyAccessories"] },
+          "Costs": [ { "Item": "Coins", "Amount": 5 } ]
+        },
+        "Iron": {
+          "localization": "$everheim_identify_junk",
+          "BiomeLootLists": { "none": ["Everheim_Gear_Tier0"], "Meadows": ["Everheim_Gear_Tier1"], "BlackForest": ["Everheim_Gear_Tier2"], "Ocean": ["Everheim_Gear_Tier2"], "Swamp": ["Everheim_Gear_Tier3"], "Mountain": ["Everheim_Gear_Tier4"], "Plains": ["Everheim_Gear_Tier5"], "Mistlands": ["Everheim_Gear_Tier6"], "AshLands": ["Everheim_Gear_Tier7"], "DeepNorth": ["Everheim_Gear_Tier8"] },
+          "Costs": [ { "Item": "IronBountyToken", "Amount": 1 } ]
+        },
+        "Gold": {
+          "localization": "$everheim_identify_gold",
+          "BiomeLootLists": { "none": ["Tier0Everything"], "Meadows": ["Tier1Everything"], "BlackForest": ["Tier2Everything"], "Ocean": ["Tier2Everything"], "Swamp": ["Tier3Everything"], "Mountain": ["Tier4Everything"], "Plains": ["Tier5Everything"], "Mistlands": ["Tier6Everything"], "AshLands": ["Tier7Everything"], "DeepNorth": ["Tier8Everything"] },
+          "Costs": [ { "Item": "Coins", "Amount": 100 }, { "Item": "GoldBountyToken", "Amount": 5 } ]
+        }
+      }
+    }
+  ]
+}

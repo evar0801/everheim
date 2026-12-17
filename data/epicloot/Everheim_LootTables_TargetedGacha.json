@@ -1,0 +1,76 @@
+{
+  "TargetFile": "loottables.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "ガチャ石の限定武器の ItemSet（[V-171] C3・霧の地④の決裁）。2026-11-23 から鑑定の口の一覧には入れず、",
+    "Everheim のコード（dev/Everheim/GachaLimited.cs）が鑑定1品ごとの差し替え（ガラクタ掘り 0.3%・財宝掘り 10%）のときに、",
+    "LootRoller.GetFullyResolvedLootTable でこの名前を引いて1品を EpicLoot に引かせる（魔法の品になる）。",
+    "🔴 本数を変えたら GachaLimited.Limited の setCount も直す（限定の中で等しい確率にするため）。",
+    "TierN* には入れない。🔴 ただし EpicLoot の Auto Add Equipment がレシピのある品を TierN* へ足すので、",
+    "GachaLimited.KeepOutOfLists（LootRoller.Initialize の後置き）がここに載った品を Everheim_Targeted_* 以外の一覧から抜く（2026-11-27）。",
+    "Rarity は同じ段階の TierNWeapons の既存値に揃えた。沼＝鉄の双刃斧（[V-165追記] ⑦「ガチャ限定」）。",
+    "Priority 100 ＝ MajesticBalances（既定500）より後に適用される。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.ItemSets",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Name": "Everheim_Targeted_BlackForest",
+          "Loot": [
+            { "Item": "BronzeFistsHTD", "Weight": 1, "Rarity": [80, 14, 4, 2, 0] },
+            { "Item": "RDM_staff_bforest", "Weight": 1, "Rarity": [80, 14, 4, 2, 0] }
+          ]
+        },
+        {
+          "Name": "Everheim_Targeted_Swamp",
+          "Loot": [
+            { "Item": "BattleaxeIron_TW", "Weight": 1, "Rarity": [38, 50, 8, 3, 1] }
+          ]
+        },
+        {
+          "Name": "Everheim_Targeted_Mountain",
+          "Loot": [
+            { "Item": "BWA_DraconicGreatSword", "Weight": 1, "Rarity": [5, 35, 50, 17, 3] },
+            { "Item": "BWA_DraconicScythe", "Weight": 1, "Rarity": [5, 35, 50, 17, 3] },
+            { "Item": "BWA_DraconicSword", "Weight": 1, "Rarity": [5, 35, 50, 17, 3] },
+            { "Item": "BWA_DraconicDagger", "Weight": 1, "Rarity": [5, 35, 50, 17, 3] },
+            { "Item": "rh_anguish", "Weight": 1, "Rarity": [5, 35, 50, 17, 3] }
+          ]
+        },
+        {
+          "Name": "Everheim_Targeted_Plains",
+          "Loot": [
+            { "Item": "DragonSlayerSwordHTD", "Weight": 1, "Rarity": [0, 15, 60, 20, 5] },
+            { "Item": "BlackMetalFistsHTD", "Weight": 1, "Rarity": [0, 15, 60, 20, 5] },
+            { "Item": "RDM_staff_plains", "Weight": 1, "Rarity": [0, 15, 60, 20, 5] }
+          ]
+        },
+        {
+          "Name": "Everheim_Targeted_Mistlands",
+          "Loot": [
+            { "Item": "rh_oathkeeper", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] },
+            { "Item": "rh_edge_of_agony", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] },
+            { "Item": "rh_earthquake", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] },
+            { "Item": "rh_hellfire", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] },
+            { "Item": "rh_warhammer", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] },
+            { "Item": "rh_mithrilimpaler", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] },
+            { "Item": "rh_willbreaker", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] },
+            { "Item": "StaffFireball", "Weight": 1, "Rarity": [0, 10, 50, 30, 10] }
+          ]
+        },
+        {
+          "Name": "Everheim_Targeted_AshLands",
+          "Loot": [
+            { "Item": "swordochili", "Weight": 1, "Rarity": [0, 5, 33, 42, 15, 5] },
+            { "Item": "swordodweller", "Weight": 1, "Rarity": [0, 5, 33, 42, 15, 5] },
+            { "Item": "RDM_staff_ashlands", "Weight": 1, "Rarity": [0, 5, 33, 42, 15, 5] }
+          ]
+        }
+      ]
+    }
+  ]
+}

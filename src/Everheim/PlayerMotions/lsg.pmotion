@@ -1,0 +1,11 @@
+# 2026-11-16: 構えを作者が姿勢の道具（PlayerPoseTool）で作った kamae（out/mocap/poses/kamae.json）に替えた。作者「ロングソードガード時の構え反映されていなかったよ」。
+# 同じ日に ls0〜2（迷走した3段）を外したので、攻撃は代わりの合図＝バニラの両手剣の振りになる。
+# ロングソードの構え（ガード）＝剣を逆さにして斜めに持ち、刀身で体を隠す受けの型（作者 2026-11-14「ロングソードは剣をさかさまにして、斜めに持つやつかな。DADもそんなかんじだった」）。
+# 見本: 作者の DaD の動画（左上に上げた手から刃を右下へ斜めに下ろす）。主の攻撃が evpm:ls の武器を持っている間、バニラの構えのクリップを差し替える。
+# replace: 立ち止まっての構え（Block idle）と両手剣の構えたまま歩く16本だけ（名前に block を含む132本を全部替えると、ほかの武器の構えまで巻き込む・2026-11-15）。歩く方は脚も止まった構えになるので足が滑る（脚だけバニラにする版は未対応）。
+name     = lsg
+bundle   = everheim_pm_kamae.bundle
+clip     = everheim_pm_kamae
+for      = ls
+fade     = 0.1
+replace  = Block TwoHand Jog BW, Block TwoHand Jog FW, Block TwoHand Jog Strafe BW L, Block TwoHand Jog Strafe BW R, Block TwoHand Jog Strafe FW L, Block TwoHand Jog Strafe FW R, Block TwoHand Jog Strafe L, Block TwoHand Jog Strafe R, Block TwoHand Walk BW, Block TwoHand Walk FW, Block TwoHand Walk Strafe BW L, Block TwoHand Walk Strafe BW R, Block TwoHand Walk Strafe FW L, Block TwoHand Walk Strafe FW R, Block TwoHand Walk Strafe L, Block TwoHand Walk Strafe R, Block idle

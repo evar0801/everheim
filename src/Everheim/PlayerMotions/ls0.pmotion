@@ -1,0 +1,7 @@
+# ロングソードの1段目＝バニラの両手剣の副次攻撃（少し踏み込む突き）。作者 2026-11-16「ロングソード枠の通常1段目突きのモーションを少し移動できるバニラ両手剣副次攻撃でいいのでは？」
+# クリップは配らず、体の Animator の「Greatsword Secondary Attack」を複製して借りる（PlayerMotion の vanilla）。当たりはバニラと同じ 0.96秒。Chain を足して2段目へつなぐ
+name     = ls0
+vanilla  = Greatsword Secondary Attack
+events   = TrailOn@0.72, Hit@0.96, TrailOff@0.98, Chain@1.12
+fade     = 0.1
+fallback = greatsword0

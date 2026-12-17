@@ -1,0 +1,20 @@
+# Game / BepInEx assemblies (copy your own, see README)
+lib/
+
+# Build output
+bin/
+obj/
+*.user
+.vs/
+*.dll
+*.bundle
+
+# Python
+__pycache__/
+*.pyc
+
+# Tool output
+out/
+
+# Audit report (not published)
+SANITIZATION_REPORT.md

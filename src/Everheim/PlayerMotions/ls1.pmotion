@@ -1,0 +1,8 @@
+# ロングソードの2段目＝Mixamo「Great Sword Slash」（候補 cs1・作者 2026-11-15「2段目は Mixamo の slash（cs1）」）。焼き込んだクリップだけを配る（生の FBX は配らない）
+# 取り込みの測り: 元の長さ 1.27秒 → 1.81秒（後ろを最後の姿勢で伸ばした）・右手の速さの山 0.62秒
+name     = ls1
+bundle   = everheim_pm_cand.bundle
+clip     = everheim_pm_cs1
+events   = TrailOn@0.45, OnAttackTrigger@0.62, TrailOff@0.76, Chain@0.86
+fade     = 0.1
+fallback = greatsword1

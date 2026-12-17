@@ -1,0 +1,8 @@
+# 魔法の溜めの構え（片手の杖・ワンド・笏）＝杖を少し内側に倒し、指揮者のように構える（2026-11-23 作者「片手杖は少し杖を内側に倒し、音楽の指揮者みたいに構える」）
+# 手打ち: mc2h と同じ spec・同じ bundle。左手は空けて体の前に軽く上げる
+name     = mc1h
+bundle   = everheim_pm_magiccharge.bundle
+clip     = everheim_pm_mc1h
+for      = magiccharge
+fade     = 0.1
+replace  = Charge Staff Start Charge, Charge Staff Loop

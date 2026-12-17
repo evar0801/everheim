@@ -1,0 +1,401 @@
+{
+  "TargetFile": "loottables.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "鑑定の口を3つにしたときの一覧（2026-11-25・Everheim_EnchantCosts_TargetedGacha.json と組）。",
+    "Everheim_IdentifyAccessories＝装飾品の鑑定の中身。EpicLoot が自分で用意している付呪の無い装飾品（革のベルト・銀の指環・金とルビーの指環）。iteminfo の段の制限に入っていないので、どの段でもこの3つから出る。🔴 品を変えたら GachaLimited.Accessories も直す。",
+    "Everheim_Gear_TierN＝その段の武器・防具・盾（TierNWeapons・TierNArmor・TierNShields）。鉄の鑑定の一覧で、80% の差し替え先（一つ前の段）も同じ名前で GachaLimited が引く。道具・小物・装飾品は入れない。",
+    "入れ子の ItemSet は EpicLoot が葉まで開く（LootRoller.CheckForSet）。Rarity は鑑定ではガチャ石の等級で上書きされる。",
+    "TierN* には入れないので、敵のドロップには載らない。Priority 100 ＝ MajesticBalances（既定500）より後に適用される。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.ItemSets",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Name": "Everheim_IdentifyAccessories",
+          "Loot": [
+            {
+              "Item": "LeatherBelt",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "SilverRing",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "GoldRubyRing",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier0",
+          "Loot": [
+            {
+              "Item": "Tier0Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier0Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier0Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier1",
+          "Loot": [
+            {
+              "Item": "Tier1Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier1Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier1Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier2",
+          "Loot": [
+            {
+              "Item": "Tier2Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier2Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier2Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier3",
+          "Loot": [
+            {
+              "Item": "Tier3Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier3Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier3Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier4",
+          "Loot": [
+            {
+              "Item": "Tier4Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier4Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier4Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier5",
+          "Loot": [
+            {
+              "Item": "Tier5Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier5Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier5Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier6",
+          "Loot": [
+            {
+              "Item": "Tier6Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier6Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier6Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier7",
+          "Loot": [
+            {
+              "Item": "Tier7Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier7Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier7Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "Name": "Everheim_Gear_Tier8",
+          "Loot": [
+            {
+              "Item": "Tier8Weapons",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier8Armor",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "Item": "Tier8Shields",
+              "Weight": 1,
+              "Rarity": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# 大鎌の3段目＝回転の横薙ぎ。素材は Mixamo「Great Sword Slash」の回転（slash (4)・×1.4・腰が約360度回る）。Claude の推奨（作者未決裁）
+name     = sc2
+bundle   = everheim_pm_longsword.bundle
+clip     = everheim_pm_sc2
+events   = TrailOn@0.12, OnAttackTrigger@0.23, TrailOff@0.40
+fade     = 0.1
+fallback = battleaxe_attack2

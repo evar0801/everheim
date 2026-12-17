@@ -1,0 +1,4 @@
+Model: treasure_chest (Poly Haven, https://polyhaven.com/a/treasure_chest)
+Author: Rico Cilliers
+License: CC0-1.0
+Texture reduced to 1024px for Everheim.

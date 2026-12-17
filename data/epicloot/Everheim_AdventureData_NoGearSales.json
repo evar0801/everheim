@@ -1,0 +1,17 @@
+{
+  "TargetFile": "adventuredata.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "2026-11-23 作者「装備や武器を売るのは、一歩間違えたらガチャ限定や、大量の資源を使う装備を金で解決してしまう恐れがある。装備武器を売るのはおすすめしない。例えば、荘厳な兜や、いきなり軍団兵の装備をうっていたら、一からつくっているひとにとってはそれは不快になるでしょ。」",
+    "ハルドールのギャンブルは並ぶ品が全部装備で、値段表（GambleCosts 1113件）にガチャ限定の武器13本・荘厳な兜（trollhelm）・軍団兵の一式が入っていた。",
+    "並ぶ数を4種とも0にして、ギャンブルで装備を買えなくする。値段表は残す（戻すときはこのファイルを消すだけ）。"
+  ],
+  "Patches": [
+    { "Path": "$.Gamble.GamblesCount", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.Gamble.ForestTokenGamblesCount", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.Gamble.IronBountyGamblesCount", "Action": "Overwrite", "Value": 0 },
+    { "Path": "$.Gamble.GoldBountyGamblesCount", "Action": "Overwrite", "Value": 0 }
+  ]
+}

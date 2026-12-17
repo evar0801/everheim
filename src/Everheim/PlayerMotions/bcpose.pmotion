@@ -1,0 +1,9 @@
+# 素手で巻物の魔法を溜めている間の構え＝両手を胸の前で向かい合わせ、玉を包むように構える（2026-11-27 作者「構えるモーションと発動する際の手を突き出すモーションかな？」）
+# 手打ち: unity/EverheimMotionProject/barecast/barecast_spec.json を KeyPlayerMotions（EVERHEIM_KEY_SPEC=barecast_spec.json）で焼いた。2.4秒の繰り返し（PoseSway=false なら頭の形で止まる）
+# 差し込み先はバニラの上半身の溜めのステート（upperbody.staff_charge_start）。手に武器が無い間だけ差し替える（BareCastMotion.cs が PlayerMotion.GuardOf の後置きで返す）
+name     = bcpose
+bundle   = everheim_pm_barecast.bundle
+clip     = everheim_pm_bcpose
+for      = barecast
+fade     = 0.1
+replace  = Charge Staff Start Charge, Charge Staff Loop

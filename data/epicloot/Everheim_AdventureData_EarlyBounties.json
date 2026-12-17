@@ -1,0 +1,106 @@
+{
+  "TargetFile": "adventuredata.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+
+  "_comment_why": [
+    "✅ 2026-09-14 に本番へ配備済み（本番の config/EpicLoot/patches/Everheim/ で確認・2026-09-15実装監査）。",
+    "",
+    "狙い: 序盤（Meadows）を厚くする。",
+    "実測で Meadows の賞金首は **5体しかない**（Deer / Boar×2 / Neck×2）。",
+    "一方 Plains は 16体。「序盤が短くて Mistlands で急に壁になる」という作者の見立ては、",
+    "この分布に裏づけられている。",
+    "",
+    "賞金首を足すのが最も軽い手当て:",
+    "  ・JSON パッチだけで済む（コード不要）",
+    "  ・『やること』が増えるだけで、収集の手間は増えない",
+    "    ＝ バランス軸『収集は楽に、戦闘は真剣に』[V-006] に沿う",
+    "  ・1人でも受注・消化できるので、流動的な参加と噛み合う",
+    "",
+    "Adds（取り巻き）を付けた個体を混ぜてあるので、数だけでなく歯応えも増える。",
+    "Adds の書式は既存の賞金首から確認済み: [{\"ID\": \"Boar\", \"Count\": 2}]"
+  ],
+
+  "_comment_ids": [
+    "使っている敵 ID はすべて **バニラ** のもの。ID が確実なため。",
+    "  Greyling / Boar / Neck / Deer / Greydwarf",
+    "",
+    "🔴 MonsterLabZ が Meadows に足している敵（Jumping Spider / Tree Spider /",
+    "   enemy_rainbowbutterfly）も候補だが、**config のセクション名が prefab ID と",
+    "   一致する保証がない**ので、ここでは使っていない。",
+    "   使うなら先に prefab ID を実機で確認すること（`Server devcommands` の",
+    "   spawn 補完などで確かめられる）。",
+    "",
+    "報酬は既存の Meadows 帯（coins 25〜30 / RewardIron 1）に揃えてある。",
+    "Adds 付きは少し上乗せした。BlackForest 帯が coins 75〜90 なので、",
+    "Meadows で 20〜40 なら段差として自然。"
+  ],
+
+  "Patches": [
+    {
+      "_note": "Meadows の賞金首を 5体 → 10体へ。AppendAll で既存の配列に足す（上書きしない）。",
+      "Path": "$.Bounties.Targets",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Biome": 1,
+          "TargetID": "Greyling",
+          "RewardGold": 0,
+          "RewardIron": 1,
+          "RewardCoins": 20,
+          "Adds": []
+        },
+        {
+          "Biome": 1,
+          "TargetID": "Greyling",
+          "RewardGold": 0,
+          "RewardIron": 1,
+          "RewardCoins": 30,
+          "Adds": [
+            { "ID": "Greyling", "Count": 3 }
+          ]
+        },
+        {
+          "Biome": 1,
+          "TargetID": "Boar",
+          "RewardGold": 0,
+          "RewardIron": 2,
+          "RewardCoins": 35,
+          "Adds": [
+            { "ID": "Boar", "Count": 3 }
+          ]
+        },
+        {
+          "Biome": 1,
+          "TargetID": "Neck",
+          "RewardGold": 0,
+          "RewardIron": 2,
+          "RewardCoins": 30,
+          "Adds": [
+            { "ID": "Neck", "Count": 3 }
+          ]
+        },
+        {
+          "Biome": 1,
+          "TargetID": "Deer",
+          "RewardGold": 0,
+          "RewardIron": 2,
+          "RewardCoins": 40,
+          "Adds": [
+            { "ID": "Boar", "Count": 2 },
+            { "ID": "Neck", "Count": 2 }
+          ]
+        }
+      ]
+    }
+  ],
+
+  "_comment_next": [
+    "この案が通ったら、次に検討できること:",
+    "  ・BlackForest も同様に厚くする（今 10体）",
+    "  ・Deep North は賞金首 0体。1.0 で公式実装されたら足せる",
+    "  ・Mistlands 5体 / Ashlands 4体 も薄い。終盤の手当ては別途",
+    "  ・MonsterLabZ / Therzie の敵を賞金首にする（prefab ID の確認が要る）"
+  ]
+}

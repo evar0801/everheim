@@ -1,0 +1,9 @@
+# 素手で巻物の魔法を撃つ瞬間＝右手を肩の脇へ引き、前へ突き出して撃つ。左手は腰へ引く（2026-11-27 作者「発動する際の手を突き出すモーション」）
+# 手打ち: barecast_spec.json（bcpose と同じ spec・同じ bundle）。中身 0.62秒 → 全体 0.89秒。0.10 引く / 0.22 伸び切って撃つ / 0.36 残す / 0.62 戻り（ここで抜け始め）
+# 素手の杖（ScrollCast.Bare）の主攻撃の動きを `evpm:bcthrust|<木の杖の動き>` にして鳴らす。持っていない人の画面では木の杖の動き
+name     = bcthrust
+bundle   = everheim_pm_barecast.bundle
+clip     = everheim_pm_bcthrust
+events   = OnAttackTrigger@0.22
+fade     = 0.06
+fallback = 

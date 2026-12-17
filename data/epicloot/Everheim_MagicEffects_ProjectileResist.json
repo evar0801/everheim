@@ -1,0 +1,36 @@
+{
+  "TargetFile": "magiceffects.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "発射物耐性のサブステータス（2026-11-18 作者「発射物耐性というステータスを新しく追加しよう。最初に付与するのはアクセサリー系」「ランダムにつくサブステータスみたいな」）。",
+    "効く処理は Everheim 側（dev/Everheim/ProjectileResist.cs・118_ProjectileResist）。ここは効果の定義だけ。メインステータス（指輪の決まった値）と足して、上限 50% で切る。",
+    "付く先は便利枠（Utility）だけ＝アクセサリー系。値は毒耐性（AddPoisonResistancePercentage）と同じ刻み。",
+    "Action は AppendAll（配列 $.MagicItemEffects に1件足す。Everheim_MagicEffects_SeikaGuidance.json と同じ口）。Priority 100 ＝ MajesticBalances より後。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.MagicItemEffects",
+      "Action": "AppendAll",
+      "Value": [
+        {
+          "Type": "Everheim_ProjectileResist",
+          "DisplayText": "$everheim_me_projresist",
+          "Description": "$everheim_me_projresist_desc",
+          "ValuesPerRarity": {
+            "Magic": { "MinValue": 2, "MaxValue": 4, "Increment": 1 },
+            "Rare": { "MinValue": 3, "MaxValue": 6, "Increment": 1 },
+            "Epic": { "MinValue": 4, "MaxValue": 8, "Increment": 1 },
+            "Legendary": { "MinValue": 5, "MaxValue": 10, "Increment": 1 },
+            "Mythic": { "MinValue": 6, "MaxValue": 12, "Increment": 1 }
+          },
+          "SelectionWeight": 10,
+          "Requirements": {
+            "AllowedItemTypes": [ "Utility" ]
+          }
+        }
+      ]
+    }
+  ]
+}

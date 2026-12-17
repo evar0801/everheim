@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 端末とサーバーの約束の点検（2026-11-27）。Mono.Cecil で dll を読むだけ。Windows の .NET Framework で走る（ゲームの Mono は使わない） -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>latest</LangVersion><Nullable>disable</Nullable>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">../../../lib/bepinex</BepInExCoreDir>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Fixture\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mono.Cecil"><HintPath>$(BepInExCoreDir)\Mono.Cecil.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

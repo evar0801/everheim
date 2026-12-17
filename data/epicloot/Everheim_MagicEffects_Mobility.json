@@ -1,0 +1,114 @@
+{
+  "TargetFile": "magiceffects.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_priority": [
+    "🔴 Priority は 500 未満にすること。EpicLoot は BuildPatchedConfig で",
+    "  `orderby x.Priority descending` している＝ **大きい方が先に適用され、小さい方が後勝ち**。",
+    "  PatchFile.Priority のデフォルトは 500 で、MajesticBalances_2.0 は無指定＝500。",
+    "  Everheim は後から上書きしたいので 100 にする。",
+    "",
+    "  以前フォルダ名を zz_ にして順序を制御しようとしていたが、",
+    "  **EpicLoot はフォルダ名を一切見ていない。あれは何の効果も無かった。**",
+    "  （EpicLoot.dll 0.12.10 を逆コンパイルして確認済み）"
+  ],
+  "_comment_policy": [
+    "方針（作者の決裁 2026-09-08）:",
+    "  ・ヤバいエンチャントは『消す』のではなく『確率を下げる』で対処する。",
+    "  ・ただし移動速度「上昇」系だけは全部消す。",
+    "  ・運動術 (AddMovementSkills) は残す。",
+    "  ・無重量アイテム (RemoveSpeedPenalty) も確率を下げる。",
+    "  ・バランス軸は『収集は楽に、戦闘は真剣に』。"
+  ],
+  "_comment_numbers": [
+    "現状の重みと出現率（抽選対象の重み合計 475.7 に対する概算）:",
+    "  ModifyMovementSpeed  重み5   → 完全削除する",
+    "  FeatherFall          重み0.2 → 0.05",
+    "  DoubleJump           重み0.2 → 0.05",
+    "  RemoveSpeedPenalty   重み2   → 0.3",
+    "  AddMovementSkills    重み0.5 → 触らない（残す）",
+    "",
+    "🔴 この出現率は概算にすぎない。実際の抽選は装備部位とレアリティで先に絞られるので、",
+    "   分母は 475.7 より小さくなり、実効の遭遇率はこれより高い。",
+    "🔴 さらに ★5 の敵は Epic 以上のドロップ率が★0の14倍あるため、重みを下げても打ち消される。",
+    "   数値は実プレイの体感で調整する前提。"
+  ],
+  "Patches": [
+    {
+      "_note": "移動速度上昇系 → 抽選から外す。Requirements を NoRoll だけで上書きする。",
+      "Path": "$.MagicItemEffects[?(@.Type == 'ModifyMovementSpeed')].Requirements",
+      "Action": "Overwrite",
+      "Value": {
+        "NoRoll": true
+      }
+    },
+    {
+      "_note": "舞い落ちる羽（落下ダメージ無効）→ 消さずに確率を下げる。0.2 → 0.05",
+      "Path": "$.MagicItemEffects[?(@.Type == 'FeatherFall')].SelectionWeight",
+      "Action": "Overwrite",
+      "Value": 0.05
+    },
+    {
+      "_note": "舞空（二段ジャンプ）→ 消さずに確率を下げる。0.2 → 0.05",
+      "Path": "$.MagicItemEffects[?(@.Type == 'DoubleJump')].SelectionWeight",
+      "Action": "Overwrite",
+      "Value": 0.05
+    },
+    {
+      "_note": "無重量アイテム（装備重量による減速を無効化）→ 確率を下げる。2 → 0.3",
+      "Path": "$.MagicItemEffects[?(@.Type == 'RemoveSpeedPenalty')].SelectionWeight",
+      "Action": "Overwrite",
+      "Value": 0.3
+    },
+    {
+      "_note": "レジェンダリの確定効果(GuaranteedMagicEffects)は Requirements を見ないため NoRoll では消えない。 SleipnirsHoof / NjordsFavor / SkadiBow / BlackSunSpite が ModifyMovementSpeed を確定で持つ。 そこで数値そのものを下げる。作者判断: 『スピードは全てを壊す。 エンチャント系は火力が高いため地味にはなりにくい』",
+      "Path": "$.MagicItemEffects[?(@.Type == 'ModifyMovementSpeed')].ValuesPerRarity",
+      "Action": "Overwrite",
+      "Value": {
+        "Magic": {
+          "MinValue": 0.5,
+          "MaxValue": 1,
+          "Increment": 0.25
+        },
+        "Rare": {
+          "MinValue": 1,
+          "MaxValue": 1.5,
+          "Increment": 0.25
+        },
+        "Epic": {
+          "MinValue": 1.5,
+          "MaxValue": 2,
+          "Increment": 0.25
+        },
+        "Legendary": {
+          "MinValue": 2,
+          "MaxValue": 2.5,
+          "Increment": 0.25
+        },
+        "Mythic": {
+          "MinValue": 2.5,
+          "MaxValue": 3,
+          "Increment": 0.25
+        }
+      }
+    }
+  ],
+  "_comment_known_gap": [
+    "🔴 未解決: NoRoll は『ランダム抽選から外す』だけで、レジェンダリ／ミシックの",
+    "   GuaranteedMagicEffects（確定で付く効果）は素通りする。",
+    "   敵対レビューの実測では、ModifyMovementSpeed を確定で持つ装備が 10 個ある",
+    "   （SleipnirsHoof, NjordsFavor, SkadiBow, BlackSunSpite, Menphina, Byregot ほか）。",
+    "   → legendaries.json 側にも別途パッチが要る。作者の決裁待ち。"
+  ],
+  "_comment_legendary": [
+    "🔴 個別のレジェンダリ装備に『ドロップ率』のフィールドは存在しない（実測）。",
+    "   LegendaryItems の要素は ID / Name / Description / EquipFx / EquipFxMode /",
+    "   Requirements / GuaranteedMagicEffects の7つだけで、重みも確率も持たない。",
+    "   → 『ドロップ率を下げる』は個別にはできない。できるのは次の3つ。",
+    "     (a) 数値を下げる（このパッチでやっている）",
+    "     (b) LegendaryItems から丸ごと外す＝出現率ゼロ",
+    "     (c) Requirements を狭めて、乗る装備種を絞る",
+    "   作者の決裁待ち。"
+  ]
+}

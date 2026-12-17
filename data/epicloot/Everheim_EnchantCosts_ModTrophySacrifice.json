@@ -1,0 +1,42 @@
+{
+  "TargetFile": "enchantcosts.json",
+  "Author": "Everheim",
+  "RequireAll": true,
+  "Priority": 100,
+  "_comment_why": [
+    "2026-11-23 作者「modのmobのトロフィーがepiclootで供物にできないから、すべてできるようにしたい。」",
+    "供物（Sacrifice）は EnchantCostsHelper.GetSacrificeProducts が DisenchantProducts を前から見て、最初に合った行の Products を返す。",
+    "合わせ方は ItemTypes（Trophy）と ItemNames（品の m_shared.m_name＝$item_trophy_… の鍵。prefab 名ではない）。どの行にも合わない品は捧げられない。",
+    "バニラの表に無いトロフィー24件（ObjectDB のダンプ gear/items.tsv の itemType=Trophy 95件のうち）を、落とす敵の段階のバニラのトロフィーと同じ量で足す。",
+    "段階は EpicLoot の creaturesorter-report.txt と MonsterLabZ.cfg の Biome で決めた。ボスは同じ段階のバニラのボスのトロフィーに合わせる。",
+    "Surtr's Crown（Shawesome）はフェーダーが落とす召喚の品なので、フェーダーの落とし物（$item_fader_drop）と同じにした。"
+  ],
+  "Patches": [
+    {
+      "Path": "$.DisenchantProducts",
+      "Action": "AppendAll",
+      "Value": [
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$trophy_sheep_TW", "$trophy_fox_TW", "$trophy_razorback_TW"],
+          "Products": [{ "Item": "ShardMagic", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$item_trophy_landmolluscan", "$trophy_rottingelk_TW", "$trophy_crawler_TW"],
+          "Products": [{ "Item": "ShardRare", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$enemy_kvastur", "$item_trophy_skeletonice", "$trophy_grizzlybear_TW", "$trophy_obsidiangolem_TW", "$trophy_shark_TW", "$item_trophy_deepseamolluscan"],
+          "Products": [{ "Item": "ShardEpic", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$trophy_prowler_TW", "$item_trophy_deepseaserpent"],
+          "Products": [{ "Item": "ShardLegendary", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$item_trophy_skeletonfire", "$item_trophy_ashhatchling", "$item_trophy_obsidiangolem", "$item_trophy_ashhuldraqueen", "$item_trophy_surtr"],
+          "Products": [{ "Item": "ShardMythic", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$trophy_asmodeus_TW"],
+          "Products": [{ "Item": "RunestoneMagic", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$trophy_svalt_TW"],
+          "Products": [{ "Item": "RunestoneRare", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$trophy_vrykolathas_TW"],
+          "Products": [{ "Item": "RunestoneEpic", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["$item_trophy_nightmaredragon"],
+          "Products": [{ "Item": "RunestoneLegendary", "Amount": 1 }] },
+        { "ItemTypes": ["Trophy"], "ItemNames": ["Surtr's Crown"],
+          "Products": [{ "Item": "DustMythic", "Amount": 2 }, { "Item": "EssenceMythic", "Amount": 1 }, { "Item": "ReagentMythic", "Amount": 1 }] }
+      ]
+    }
+  ]
+}
